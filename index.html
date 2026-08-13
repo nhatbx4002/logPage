@@ -1,0 +1,67 @@
+<!doctype html>
+
+<html>
+
+<head>
+  <title>Logs</title>
+  <meta charset="utf-8" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container-fluid py-3">
+    <!-- Toolbar -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-3">
+        <select class="form-select form-select-sm" id="levelFilter">
+          <option value="ALL">Tất cả level</option>
+          <option value="ERROR" selected>Error</option>
+          <option value="FATAL">Fatal</option>
+          <option value="WARN">Warn</option>
+          <option value="INFO">Info</option>
+          <option value="DEBUG">Debug</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="Tìm trong log..." />
+      </div>
+
+      <div class="col-md-3">
+        <div class="form-check form-switch d-flex align-items-center gap-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="autoRefreshBtn">
+
+          <label class="form-check-label" for="autoRefreshBtn">
+            Auto Refresh
+          </label>
+
+          <span class="badge bg-secondary" id="refreshCountdown">
+            OFF
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- File info -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <span class="text-secondary small ms-2"> Cập nhật: 10:02:35 </span>
+      </div>
+    </div>
+
+    <div class="accordion" id="logAccordion">
+
+
+    </div>
+  </div>
+  </div>
+
+  <script src="./main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
