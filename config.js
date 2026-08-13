@@ -1,0 +1,1 @@
+export const API_BASE_URL = "https://tdhistest.pmr.vn:19187"

@@ -5,15 +5,60 @@
  *
  *
  */
-let logs = [];
 
-async function fetchLogs() {
-    const token =
+
+import { API_BASE_URL } from "./config.js";
+let logs = [];
+let currentFile = "";
+const token =
         localStorage.getItem("token") ||
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYxMjYiLCJ1c2VybmFtZSI6ImRpbmhkdW5nIiwicm9sZXMiOiJbMSwyLDMsNCw1LDExLDEyLDEzLDE0LDE1LDE2LDE3LDE4LDE5LDIwLDIxLDIyLDIzLDI0LDI1LDI2LDI3LDI4LDI5LDMwLDMxLDMyLDMzLDM0LDM1LDM2LDM3LDM4LDM5LDQwLDQxXSIsInByb3ZpZGVySWQiOiItMSIsIm5iZiI6MTc4NjU4NTUyNCwiZXhwIjoxNzg2NjcxOTI0LCJpYXQiOjE3ODY1ODU1MjR9.zbvUBR7aLcMK8YvhwX_YoApYJfnqkoaDvn3TgD8XRmQ";
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYxMjYiLCJ1c2VybmFtZSI6ImRpbmhkdW5nIiwicm9sZXMiOiJbMSwyLDMsNCw1LDExLDEyLDEzLDE0LDE1LDE2LDE3LDE4LDE5LDIwLDIxLDIyLDIzLDI0LDI1LDI2LDI3LDI4LDI5LDMwLDMxLDMyLDMzLDM0LDM1LDM2LDM3LDM4LDM5LDQwLDQxXSIsInByb3ZpZGVySWQiOiItMSIsIm5iZiI6MTc4NjU5NDk3MywiZXhwIjoxNzg2NjgxMzczLCJpYXQiOjE3ODY1OTQ5NzN9.LNSn3TyoMAlv9_l9HP5tAVn1-dLNqdgs8L8QRYdtynM";
+
+async function getAllFiles(){
+    try{
+        const response = await fetch(
+            `${ API_BASE_URL}/api/Log4NetFile/GetFiles`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                }
+            },
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        const files = data.jsonData ?? [];
+
+        const select = document.getElementById("fileFilter");
+
+        select.innerHTML = files.map(file => `
+            <option value="${file.fileName}">
+                ${file.fileName}
+            </option>
+        `).join("");
+
+        console.log(files[0].fileName);
+        
+        if (files.length > 0) {
+            currentFile = files[0].fileName;
+            select.value = currentFile;
+
+            fetchLogs(currentFile);
+        }
+
+    }catch(error){
+        console.error("Lỗi fetch log:" ,error);
+    }
+}
+
+async function fetchLogs(fileName) {
     try {
         const response = await fetch(
-            "https://tdhistest.pmr.vn:19187/api/Log4NetFile/GetContent?fileName=hispmr.log&",
+            `${ API_BASE_URL}/api/Log4NetFile/GetContent?fileName=${encodeURIComponent(fileName)}`,
             {
                 method: "GET",
                 headers: {
@@ -21,11 +66,9 @@ async function fetchLogs() {
                 },
             },
         );
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
         const data = await response.json();
+
+
 
         const lines = data.jsonData?.lines ?? [];
 
@@ -126,18 +169,19 @@ function filterLogs() {
 
 let autoRefreshInterval = null;
 let countdownInterval = null;
-let countdown = 10;
+let countdown;
 
 const autoRefreshBtn = document.getElementById("autoRefreshBtn");
 const refreshCountdown = document.getElementById("refreshCountdown");
 
 function startAutoRefresh() {
+    countdown = 10;
     refreshCountdown.textContent = `${countdown}s`;
 
-    fetchLogs();
+    fetchLogs(currentFile);
 
     autoRefreshInterval = setInterval(() => {
-        fetchLogs();
+        fetchLogs(currentFile);
 
         countdown = 10;
 
@@ -168,8 +212,15 @@ function stopAutoRefresh() {
     refreshCountdown.textContent = "OFF";
 }
 
-document.addEventListener("DOMContentLoaded", fetchLogs);
+document.addEventListener("DOMContentLoaded", getAllFiles);
 
+document
+    .getElementById("fileFilter")
+    .addEventListener("change", function () {
+        console.log(this.value);
+        currentFile = this.value;
+        fetchLogs(currentFile);
+    })
 
 document
     .getElementById("levelFilter")
