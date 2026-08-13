@@ -36,7 +36,7 @@ loginForm.addEventListener('submit', async function(event) {
 
         if (response.ok) {
 
-            localStorage.setItem('accessToken', data.token);
+            localStorage.setItem('token', data.token);
 
             alert('Đăng nhập thành công!');
 

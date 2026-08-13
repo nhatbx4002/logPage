@@ -10,9 +10,11 @@
 import { API_BASE_URL } from "./config.js";
 let logs = [];
 let currentFile = "";
-const token =
-        localStorage.getItem("token") ||
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYxMjYiLCJ1c2VybmFtZSI6ImRpbmhkdW5nIiwicm9sZXMiOiJbMSwyLDMsNCw1LDExLDEyLDEzLDE0LDE1LDE2LDE3LDE4LDE5LDIwLDIxLDIyLDIzLDI0LDI1LDI2LDI3LDI4LDI5LDMwLDMxLDMyLDMzLDM0LDM1LDM2LDM3LDM4LDM5LDQwLDQxXSIsInByb3ZpZGVySWQiOiItMSIsIm5iZiI6MTc4NjU5NDk3MywiZXhwIjoxNzg2NjgxMzczLCJpYXQiOjE3ODY1OTQ5NzN9.LNSn3TyoMAlv9_l9HP5tAVn1-dLNqdgs8L8QRYdtynM";
+const token = localStorage.getItem("token") ;
+
+if (!token) {
+    window.location.href = "./login.html";
+}
 
 async function getAllFiles(){
     try{
